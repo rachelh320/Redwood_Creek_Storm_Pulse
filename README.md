@@ -1,51 +1,100 @@
 # Redwood Creek Storm Pulse Project
 
+## Project description
+
+This project presents a reproducible GIS and hydrological analysis of the December 2022 storm event in the Redwood Creek watershed, Humboldt County, California.
+
+The rendered Quarto report and storm-pulse animation are hosted with GitHub Pages.
+
+## Published report
+
+View the complete report here:
+
+https://rachelh320.github.io/Redwood_Creek_Storm_Pulse/
+
 ## Reproducing the analysis
 
-This project was created using RStudio, Quarto, and ArcGIS Pro.
+The analysis was created using RStudio, Quarto, and ArcGIS Pro.
 
-1. Open the project folder in RStudio:
+1. Open the project in RStudio using:
 
-   `Redwood Creek Final Project/`
+   `Redwood Creek Final Project.Rproj`
 
-2. Confirm that the required folders and files are present:
+2. Confirm that the required R packages are installed.
 
-   - `data/raw/`
-   - `data/processed/`
-   - `network/synthetic_stream_network/`
-   - `network/watershed_boundary/`
-   - `scripts/`
-   - `outputs/`
+3. Run the R scripts in numerical order:
 
-3. Confirm that the processed event table is located at:
+   - `00_setup_packages.R`
+   - `01_inventory_and_inspect_data.R`
+   - `02_clean_and_standardize_data.R`
+   - `02b_create_clean_event_table.R`
+   - `04_calculate_effective_precipitation.R`
+   - `05_propogate_effective_precipitation.R`
+   - `05a_inspect_geopckg_fields.R`
+   - `06_create_three_panel_animation_final.R`
 
-   `data/processed/Redwood_Creek_Clean_Event_Table.csv`
+4. Open `index.qmd` in RStudio.
 
-4. Confirm that the synthetic stream network is located at:
+5. Click **Render** to create the web-facing `index.html` report.
 
-   `network/synthetic_stream_network/Output_Streams_Final_Project.gpkg`
+6. Confirm that the rendered report displays the figures and animation locally.
 
-5. Confirm that the watershed boundary is located at:
+7. Upload the updated `index.html` and any changed supporting files to GitHub.
 
-   `network/watershed_boundary/Gage_and_watershed_boundary.gpkg`
+GitHub Pages does not run the R code or render the Quarto document. The report must be rendered locally in RStudio before the updated HTML file is uploaded.
 
-6. Open the required R scripts in the `scripts/` folder and run them in sequence to recreate the processed data, effective precipitation, reach-level routing table, animation frames, and animation.
+## Repository structure
 
-7. Open `index.qmd` in RStudio.
+The current repository uses a mostly flat structure for the analysis files.
 
-8. Click **Render** in the RStudio toolbar.
+### Rendered report files
 
-9. Quarto will create `index.html`.
+- `index.html` ??? rendered Quarto report
+- `index.qmd` ??? Quarto source document
+- `index_files/figure-html/` ??? static figures used by the report
+- `outputs/Redwood_Creek_Three_Panel_Animation.mp4` ??? embedded storm animation
+- CSS and JavaScript files in the repository root ??? supporting Quarto files
 
-10. Open `index.html` in a web browser to view the report.
+### Analysis scripts
 
-11. Keep the animation file in the `outputs` folder so it can play inside the rendered HTML report:
+The R scripts are currently located in the repository root:
 
-    `outputs/Redwood_Creek_Three_Panel_Animation.mp4`
+- `00_setup_packages.R`
+- `01_inventory_and_inspect_data.R`
+- `02_clean_and_standardize_data.R`
+- `02b_create_clean_event_table.R`
+- `04_calculate_effective_precipitation.R`
+- `05_propogate_effective_precipitation.R`
+- `05a_inspect_geopckg_fields.R`
+- `06_create_three_panel_animation_final.R`
 
-## Required software and packages
+### Data and GIS files
 
-The project requires:
+The processed data and GIS files are also currently located in the repository root:
+
+- `Redwood_Creek_Clean_Event_Table.csv`
+- `Redwood_Creek_Precipitation_Clean.csv`
+- `event_with_effective_precipitation.csv`
+- `reach_travel_time_attributes.csv`
+- `Gage_and_watershed_boundary.gpkg`
+- `Output_Streams_Final_Project.gpkg`
+
+The complete reach-level effective-precipitation table and cleaned continuous discharge table are retained locally because they are too large for convenient browser upload. The R scripts used to recreate the analysis are included in the repository.
+
+## Main methods
+
+- Precipitation was converted from inches to millimeters using `precip_mm = precip_in ?? 25.4`.
+- Discharge was converted from cubic feet per second to cubic meters per second using `discharge_m3s = Discharge_cfs ?? 0.028316846592`.
+- Fifteen-minute discharge observations were retained.
+- Hourly precipitation values were assigned to each corresponding 15-minute discharge observation.
+- Effective precipitation was calculated using a runoff coefficient of 0.578.
+- Network travel time was estimated from reach length using an assumed average velocity of 1.0 m/s.
+- The effective travel-time coefficient was `alpha = 0.00027778 hr/m`.
+- The storm pulse was displayed using cumulative network travel time.
+
+## Required software and R packages
+
+Software:
 
 - RStudio
 - Quarto
@@ -62,31 +111,20 @@ Main R packages:
 - `scales`
 - `av`
 - `ggspatial`
+- `igraph`
 - `knitr`
 
-Missing R packages can be installed using:
+Packages can be installed with:
 
-```r
-install.packages(c(
-  "sf",
-  "dplyr",
-  "readr",
-  "lubridate",
-  "ggplot2",
-  "patchwork",
-  "scales",
-  "av",
-  "ggspatial",
-  "knitr"
-))
-```
+`install.packages(c("sf", "dplyr", "readr", "lubridate", "ggplot2", "patchwork", "scales", "av", "ggspatial", "igraph", "knitr"))`
 
 ## Limitations
-- The routing model uses an assumed average stream velocity of 1.0 m/s and an effective travel-time coefficient of 0.00027778 hr/m.
+
+- The routing model uses an assumed average stream velocity of 1.0 m/s.
 - Travel time is estimated from reach length and does not represent measured hydraulic velocity.
-- The model does not calculate reach-scale discharge or hydraulic flow.
-- A single basin-wide effective-precipitation signal is used instead of spatially varying rainfall inputs for individual subbasins.
-- Effective precipitation is calculated from the runoff coefficient and observed precipitation; it is not a separate observed precipitation dataset.
-- The animation shows modeled pulse arrival through the synthetic network and should not be interpreted as a calibrated hydraulic simulation.
+- Reach-scale discharge and hydraulic flow were not modeled.
+- A single basin-wide effective-precipitation signal was used instead of spatially varying rainfall inputs.
+- Effective precipitation is calculated from observed precipitation and the runoff coefficient; it is not a separate observed dataset.
+- The animation represents conceptual lagged pulse arrival through the synthetic network.
 - The animation uses hourly precipitation values while preserving the observed 15-minute discharge readings.
-- The network representation, reach connectivity, endpoint elevations, slope values, and travel times depend on the quality of the GIS data and processing decisions.
+- The quality of the modeled network depends on the GIS data, reach connectivity, elevation data, and processing decisions.
