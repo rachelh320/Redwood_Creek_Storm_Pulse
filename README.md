@@ -16,7 +16,8 @@ https://rachelh320.github.io/Redwood_Creek_Storm_Pulse/
 
 The v1.0.0 release is archived on Zenodo:
 
-DOI: https://doi.org/10.5281/zenodo.25312960
+[![DOI](https://zenodo.org/badge/github/1498594905.svg)](https://doi.org/10.5281/zenodo.25312959)
+
 
 ## Reproducing the analysis
 
