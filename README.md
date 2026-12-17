@@ -12,6 +12,12 @@ View the complete report here:
 
 https://rachelh320.github.io/Redwood_Creek_Storm_Pulse/
 
+## Archived release
+
+The v1.0.0 release is archived on Zenodo:
+
+DOI: https://doi.org/10.5281/zenodo.25312960
+
 ## Reproducing the analysis
 
 The analysis was created using RStudio, Quarto, and ArcGIS Pro.
