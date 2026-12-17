@@ -213,7 +213,7 @@ Department of Geography<br> GEOG 576 | Fall 2026 | Final Project
 </section>
 <section id="baseflow-treatment" class="level2" data-number="4.5">
 <h2 data-number="4.5" class="anchored" data-anchor-id="baseflow-treatment"><span class="header-section-number">4.5</span> Baseflow treatment</h2>
-<p>Baseflow was estimated as the median discharge during the 24-hour period preceding the storm. Direct runoff discharge was then calculated by subtracting the estimated baseflow from observed discharge and setting negative values to zero.</p>
+<p>Baseflow was estimated as the median discharge during the 24-hour period preceding the storm.</p>
 </section>
 </section>
 <section id="basin-and-network-structure" class="level1" data-number="5">
@@ -316,8 +316,7 @@ Department of Geography<br> GEOG 576 | Fall 2026 | Final Project
 <h1 data-number="6"><span class="header-section-number">6</span> Effective precipitation</h1>
 <p>Effective precipitation, also called rainfall excess, is the part of precipitation treated as becoming direct storm runoff. In the real basin, the remainder may infiltrate, be intercepted, fill surface storage, evaporate, or move later as subsurface flow. It is not assumed to be destroyed or permanently lost.</p>
 <p>Effective precipitation is a calculated modeled input, not a secondary precipitation observation. It was calculated from the basin-wide runoff coefficient using:</p>
-<pre class="text"><code>effective_precipitation_mm =
-runoff_coefficient x precip_mm</code></pre>
+<pre class="text"><code>effective_precipitation_mm = runoff_coefficient x precip_mm</code></pre>
 <p>The runoff coefficient used for this event was 0.578.</p>
 <div class="cell">
 <div class="cell-output-display">
@@ -371,12 +370,11 @@ runoff_coefficient x precip_mm</code></pre>
 <pre class="text"><code>cumulative_time = max(upstream_cumulative_time) + reach_travel_time</code></pre>
 <p>The routing algorithm processed headwater reaches first, followed by downstream reaches.</p>
 <p>For display time <code>t</code>, the source time was calculated as:</p>
-<pre class="text"><code>source_time =
-display_time - cumulative_travel_time</code></pre>
+<pre class="text"><code>source_time = display_time - cumulative_travel_time</code></pre>
 <p>Headwater reaches displayed the storm signal first. Reaches farther downstream, including reaches near the gauge, displayed the same basin-wide signal later.</p>
 <p>Travel times were retained as fractional values. For the hourly animation, each calculated source time was matched to the preceding hourly effective-precipitation value. No interpolation was used.</p>
 <p>There were no spatially varying subbasin rainfall inputs in this version. The basin-wide effective-precipitation series was treated as a common storm signal, and the network model shows how that signal would arrive progressively later along longer downstream paths.</p>
-<p>This routing does not calculate physical flow velocity or reach-scale discharge. Physical velocity was not measured for each reach, and the model does not represent hydraulic routing within individual reaches.</p>
+<p>This routing does not calculate physical flow velocity or reach-scale discharge, and does not represent hydraulic routing within individual reaches.</p>
 </section>
 <section id="results" class="level1" data-number="8">
 <h1 data-number="8"><span class="header-section-number">8</span> Results</h1>
@@ -502,7 +500,6 @@ display_time - cumulative_travel_time</code></pre>
 <li>Travel times remain fractional, but the animation joins each source time to the preceding hourly effective-precipitation value and no interpolation was used</li>
 <li>Physical velocity was not measured for individual reaches.</li>
 <li>Reach-scale discharge was not modeled.</li>
-<li>The hydrograph is observed-only.</li>
 <li>The network pulse is a conceptual lagged signal and is not a substitute for hydraulic routing.</li>
 </ol>
 </section>
@@ -514,7 +511,7 @@ display_time - cumulative_travel_time</code></pre>
 <li>NOAA NCEI Redwood Creek O’Kane Station, USC00047342 https://www.ncei.noaa.gov/access/search/find-a-station/station-detail/?stations=20003147</li>
 <li>USGS Redwood Creek near Blue Lake Gauge, 11481500 https://waterdata.usgs.gov/monitoring-location/USGS-11481500#dataTypeId=continuous-00065-0&amp;period=P7D&amp;showFieldMeasurements=true</li>
 <li>Synthetic stream network prepared and watershed boundary delineated in ArcGIS Pro</li>
-<li>Thanks to classmates Jacob Bates and Morgan Zamora for examples and assistance in the formatting of the storm pulse animation and this report</li>
+<li>Thank you to classmates Jacob Bates and Morgan Zamora for examples and guidance in the formatting of the storm pulse animation and this report</li>
 </ul>
 </section>
 <section id="software-and-r-packages" class="level2" data-number="10.2">
